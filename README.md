@@ -7,8 +7,8 @@
 ![Render](https://shields.io)
 ![GitHub Actions](https://shields.io)
 ![XGBoost](https://shields.io)
-![MLflow](https://shields.io)
 ![Streamlit](https://shields.io)
+![MLflow](https://shields.io)
 ![License](https://shields.io)
 
 
