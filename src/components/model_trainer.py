@@ -1,9 +1,5 @@
 import sys
-import mlflow
-import mlflow.sklearn
 import numpy as np
-import mlflow
-import mlflow.xgboost
 from sklearn.metrics import (
     average_precision_score,
     f1_score,
@@ -27,6 +23,13 @@ from src.entity.estimator import MyModel
 from src.exception import MyException
 from src.logger import logging
 from src.utils.main_utils import load_numpy_array_data, load_object, save_object
+
+try:
+    import mlflow
+    import mlflow.xgboost
+    MLFLOW_AVAILABLE = True
+except ImportError:
+    MLFLOW_AVAILABLE = False
 
 
 class ModelTrainer:
@@ -89,18 +92,18 @@ class ModelTrainer:
                     f"({self.model_trainer_config.expected_accuracy})"
                 )
 
-            # Log experiment run to MLflow
-            mlflow.set_experiment("telco-churn-prediction")
-            with mlflow.start_run():
-                mlflow.log_params(MODEL_TRAINER_BEST_PARAMS)
-                mlflow.log_param("scale_pos_weight", MODEL_TRAINER_SCALE_POS_WEIGHT)
-                mlflow.log_param("optimal_threshold", MODEL_TRAINER_OPTIMAL_THRESHOLD)
-                mlflow.log_metric("roc_auc", metric_artifact.roc_auc_score)
-                mlflow.log_metric("pr_auc", metric_artifact.pr_auc_score)
-                mlflow.log_metric("f1_score", metric_artifact.f1_score)
-                mlflow.log_metric("precision", metric_artifact.precision_score)
-                mlflow.log_metric("recall", metric_artifact.recall_score)
-                mlflow.xgboost.log_model(trained_model, artifact_path="xgboost_model")
+            if MLFLOW_AVAILABLE:
+                mlflow.set_experiment("telco-churn-prediction")
+                with mlflow.start_run():
+                    mlflow.log_params(MODEL_TRAINER_BEST_PARAMS)
+                    mlflow.log_param("scale_pos_weight", MODEL_TRAINER_SCALE_POS_WEIGHT)
+                    mlflow.log_param("optimal_threshold", MODEL_TRAINER_OPTIMAL_THRESHOLD)
+                    mlflow.log_metric("roc_auc", metric_artifact.roc_auc_score)
+                    mlflow.log_metric("pr_auc", metric_artifact.pr_auc_score)
+                    mlflow.log_metric("f1_score", metric_artifact.f1_score)
+                    mlflow.log_metric("precision", metric_artifact.precision_score)
+                    mlflow.log_metric("recall", metric_artifact.recall_score)
+                    mlflow.xgboost.log_model(trained_model, name="xgboost_model")
 
             preprocessing_obj = load_object(self.data_transformation_artifact.transformed_object_file_path)
             my_model = MyModel(

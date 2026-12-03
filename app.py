@@ -5,7 +5,6 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 import uvicorn
 from src.pipeline.prediction_pipeline import ChurnPredictor, CustomerData
-from src.pipeline.training_pipeline import TrainPipeline
 
 load_dotenv()
 
@@ -83,9 +82,10 @@ def trigger_training(x_admin_token: str = Header(default="")):
     if not expected_token or x_admin_token != expected_token:
         raise HTTPException(status_code=401, detail="Unauthorized: Invalid ADMIN_TOKEN")
     try:
+        from src.pipeline.training_pipeline import TrainPipeline
+
         pipeline = TrainPipeline()
         pipeline.run_pipeline()
-        # Reset cached model so next prediction loads the newly pushed model
         predictor.estimator.loaded_model = None
         return {"status": "success", "message": "Training pipeline completed and model updated."}
     except Exception as e:
