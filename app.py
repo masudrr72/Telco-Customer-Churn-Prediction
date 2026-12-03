@@ -174,14 +174,17 @@ def home_ui():
                     const probPct = (data.churn_probability * 100).toFixed(2);
                     const threshPct = (data.threshold_used * 100).toFixed(2);
                     const isChurn = data.churn_prediction === 1;
+                    const titleColor = isChurn ? "#f87171" : "#4ade80";
+                    const titleText = isChurn ? "High Churn Risk Detected" : "Customer Likely to Stay";
 
                     box.style.display = "block";
                     box.className = "result " + (isChurn ? "high" : "low");
-                    box.innerHTML = `
-                        <h3 style="margin-top:0; color:${isChurn ? '#f87171' : '#4ade80'};">
-                            ${isChurn ? 'High Churn Risk Detected' : 'Customer Likely to Stay'} (${data.risk_level})
-                        </h3>
-                        <p style="margin:0.4rem 0;"><strong>Churn Probability:</strong> ${probPct}% (Decision Threshold: ${threshPct}%)</p>
+                    box.innerHTML =
+                        '<h3 style="margin-top:0; color:' + titleColor + ';">' +
+                        titleText + ' (' + data.risk_level + ')</h3>' +
+                        '<p style="margin:0.4rem 0;"><strong>Churn Probability:</strong> ' + probPct + '% (Decision Threshold: ' + threshPct + '%)</p>' +
+                        '<p style="margin:0.4rem 0; color:#94a3b8; font-size:0.9rem;">Served live from MongoDB GridFS Model Registry via FastAPI.</p>';
+                    box.scrollIntoView({ behavior: "smooth" });
                 } catch (err) {
                     box.style.display = "block";
                     box.className = "result high";
