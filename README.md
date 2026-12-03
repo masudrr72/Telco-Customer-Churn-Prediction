@@ -1,15 +1,13 @@
 # 📡 Telco Customer Churn Prediction | End-to-End MLOps Project
 
-![Python](https://shields.io)
-![FastAPI](https://shields.io)
-![MongoDB](https://shields.io)
-![Docker](https://shields.io)
-![Render](https://shields.io)
-![GitHub Actions](https://shields.io)
-![XGBoost](https://shields.io)
-![Streamlit](https://shields.io)
-![MLflow](https://shields.io)
-![License](https://shields.io)
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-API-green)
+![Docker](https://img.shields.io/badge/Docker-Container-blue)
+![Azure](https://img.shields.io/badge/Azure-Web_App-0078D4)
+![GitHub Actions](https://img.shields.io/badge/GitHub-Actions-2088FF)
+![XGBoost](https://img.shields.io/badge/XGBoost-ML-orange)
+![MLflow](https://img.shields.io/badge/MLflow-Experiment_Tracking-0194E2)
+![License](https://img.shields.io/badge/License-MIT-success)
 
 
 An industry-standard **End-to-End Machine Learning MLOps Project** that predicts whether a telecom customer is likely to churn. This project demonstrates a complete production ML workflow—from multi-table relational SQL joins over MongoDB Atlas to cloud deployment—using **FastAPI, Docker, Render, GitHub Actions, MongoDB GridFS, and MLflow**.
