@@ -1,0 +1,80 @@
+columns:
+  - customerID: category
+  - gender: category
+  - Age: int
+  - SeniorCitizen: int
+  - Partner: category
+  - Dependents: category
+  - Number_of_Dependents: int
+  - City: category
+  - Zip_Code: int
+  - Latitude: float
+  - Longitude: float
+  - Population: int
+  - tenure: int
+  - PhoneService: category
+  - MultipleLines: category
+  - InternetService: category
+  - Internet_Type: category
+  - OnlineSecurity: category
+  - OnlineBackup: category
+  - DeviceProtection: category
+  - TechSupport: category
+  - StreamingTV: category
+  - StreamingMovies: category
+  - Streaming_Music: category
+  - Unlimited_Data: category
+  - Contract: category
+  - PaperlessBilling: category
+  - PaymentMethod: category
+  - MonthlyCharges: float
+  - TotalCharges: float
+  - Total_Extra_Data_Charges: float
+  - Total_Long_Distance_Charges: float
+  - Churn: int
+
+drop_columns:
+  - customerID
+  - City
+  - Zip_Code
+  - Latitude
+  - Longitude
+
+numeric_features:
+  - Age
+  - Number_of_Dependents
+  - Population
+  - tenure
+  - MonthlyCharges
+  - TotalCharges
+  - Total_Extra_Data_Charges
+  - Total_Long_Distance_Charges
+  - num_addons
+  - avg_monthly_spend
+
+binary_features:
+  - gender
+  - SeniorCitizen
+  - Partner
+  - Dependents
+  - PhoneService
+  - MultipleLines
+  - InternetService
+  - OnlineSecurity
+  - OnlineBackup
+  - DeviceProtection
+  - TechSupport
+  - StreamingTV
+  - Streaming_Music
+  - StreamingMovies
+  - Unlimited_Data
+  - PaperlessBilling
+  - is_autopay
+
+ordinal_features:
+  - Contract
+  - tenure_group
+
+nominal_features:
+  - Internet_Type
+  - PaymentMethod
