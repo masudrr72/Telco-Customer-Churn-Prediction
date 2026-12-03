@@ -1,0 +1,12 @@
+churn/
+venv/
+.venv/
+notebook/
+frontend/
+artifact/
+logs/
+mlruns/
+__pycache__/
+*.pyc
+.git/
+.env
